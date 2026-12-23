@@ -1,0 +1,4 @@
+flet
+websockets
+python-chess
+asyncssh
