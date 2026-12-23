@@ -36,7 +36,9 @@ jobs:
         run: pip install "flet[all]"
 
       - name: Build APK
-        run: flet build apk --yes
+        run: |
+          keytool -genkey -v -keystore my-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias my-alias -storepass 123456 -keypass 123456 -dname "CN=Chess, OU=Dev, O=App, L=City, S=State, C=RU"
+          flet build apk --yes --android-signing-key-store my-key.jks --android-signing-key-store-password 123456 --android-signing-key-password 123456 --android-signing-key-alias my-alias
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
